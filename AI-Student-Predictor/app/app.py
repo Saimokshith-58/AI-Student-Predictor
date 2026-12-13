@@ -1,11 +1,15 @@
 
 import streamlit as st
 import pandas as pd
+from pathlib import Path
 import joblib
 
+# Locate project folder
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 # Load trained model and preprocessor
-model = joblib.load("models/student_model.pkl")
-preprocessor = joblib.load("models/preprocessor.pkl")
+model = joblib.load(BASE_DIR / "models" / "student_model.pkl")
+preprocessor = joblib.load(BASE_DIR / "models" / "preprocessor.pkl")
 
 st.set_page_config(
     page_title="AI Student Predictor",
