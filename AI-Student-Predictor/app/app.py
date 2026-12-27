@@ -20,15 +20,9 @@ st.set_page_config(
 if "prediction_history" not in st.session_state:
     st.session_state.prediction_history = []
 
-# Simple preset values for quick demo
-PRESETS = {
-    "Good Student": {"age": 17, "absences": 2, "failures": 0, "studytime": 4, "goout": 2, "health": 5},
-    "Average Student": {"age": 17, "absences": 6, "failures": 0, "studytime": 2, "goout": 3, "health": 4},
-    "Needs Support": {"age": 18, "absences": 22, "failures": 2, "studytime": 1, "goout": 5, "health": 2},
-}
-
-# Set default values in session state
-for key, val in PRESETS["Average Student"].items():
+# Default values for the 6 simple questions
+DEFAULTS = {"age": 17, "absences": 6, "failures": 0, "studytime": 2, "goout": 3, "health": 4}
+for key, val in DEFAULTS.items():
     if f"input_{key}" not in st.session_state:
         st.session_state[f"input_{key}"] = val
 
@@ -47,15 +41,6 @@ PSTATUS_LABELS = {"T": "Living together", "A": "Living apart"}
 
 st.title("🎓 AI Student Performance Predictor")
 st.write("Answer 6 simple questions to estimate your final grade.")
-
-# Quick demo preset buttons
-st.caption("Quick demo presets:")
-pcol1, pcol2, pcol3, _ = st.columns([1, 1, 1, 3])
-for col, (preset_name, preset_vals) in zip([pcol1, pcol2, pcol3], PRESETS.items()):
-    if col.button(preset_name, use_container_width=True):
-        for k, v in preset_vals.items():
-            st.session_state[f"input_{k}"] = v
-        st.rerun()
 
 with st.form("student_form"):
     st.subheader("Quick Details (6 Simple Questions)")
